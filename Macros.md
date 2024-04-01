@@ -47,8 +47,8 @@ If you want your function to be called more nicely, you can use macros to implem
 MACRO add_two_numbers(%a%, %b%) => $add_two_numbers_0 = %a%\n$add_two_numbers_1 = %b%\n!add_two_numbers\n{$add_two_numbers_ret}
 @add_two_numbers
 $add_two_numbers_ret = $add_two_numbers_0 + $add_two_numbers_1
-$add_two_numbers_0 = delete
-$add_two_numbers_1 = delete
+delete$add_two_numbers_0
+delete$add_two_numbers_1
 # delete the variables, in case function gets called without setting parameters. This will determine a backbone exception
 @
 
