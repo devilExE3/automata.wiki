@@ -12,7 +12,7 @@ These can be extended with `[]`. You are also provided the `%..%` macro.
 
 If you need to expand the macro into multiple lines, you can use `\n`
 
-If you want to prepend code to the line containing the macro, you can use `{<expansion>}`, which automaticaly expands the macro to the lines before, and replaces the occurance with `<expansion>`. If you don't include in-place expansion with `{}`, then the whole line will get replaced with the macro expansion.
+If you want to modify the macro call, you can use `{<expansion>}`, which automaticaly expands the macro to the lines before, and replaces the occurance with `<expansion>`. If you don't include in-place expansion with `{}`, then the whole line will get replaced with the macro expansion.
 
 For automata to know where a macro is being called, you need to prepend your macro call with `^`
 
