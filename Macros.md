@@ -16,7 +16,7 @@ If you want to modify the macro call, you can use `{<expansion>}`, which automat
 
 For automata to know where a macro is being called, you need to prepend your macro call with `^`
 
-Also note, you can only have one macro expansion per line. You can't recursively expand a macro, or pass a macro as an argument to another macro.
+~~Also note, you can only have one macro expansion per line. You can't recursively expand a macro, or pass a macro as an argument to another macro.~~
 
 Here's a complex macro, included in `+basic` that allows parameter inlining for calling functions
 ```
