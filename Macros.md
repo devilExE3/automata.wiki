@@ -30,11 +30,13 @@ Example calling print
 gets expanded to:
 $print_0 = "Hello, world!"
 !print
+
+NOTE: you can also use ^print("Hello, world!")
 ```
 
-Here's a recursive macro expansion, included in `+arrays`
+Here's a recursive macro expansion, included in `+basic`
 ```
-MACRO array_get(%array_name%, %idx%) => {^call_ret(_amtaex_arrays_get)[%array_name%, %idx%]}
+MACRO print(%string%) => {^call(print)[%string]}
 ```
 
 Creating functions for this macro requires handling parameters as `$<function_name>_<idx>`, where `<idx>` starts from 0
