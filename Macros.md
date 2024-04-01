@@ -68,4 +68,8 @@ $add_two_numbers_0 = $var1
 $add_two_numbers_1 = 2
 !add_two_numbers
 $result = $add_two_numbers_ret
+
+if you are using +basic, you can use the call macro which will get re-expanded, like this:
+MACRO add_two_numbers(%a%, %b%) => {^call_ret(add_two_numbers)[%a%, %b%]}
+keep in mind, you will need to implement arguments as $<function_name>_<arg_idx>
 ```
