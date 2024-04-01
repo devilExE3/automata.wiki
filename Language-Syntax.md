@@ -211,8 +211,8 @@ $print_0 = "Hello, World!"
 
 @add_two_numbers:
 $add_two_numbers_ret = $add_two_numbers_0 + $add_two_numbers_1
-$add_two_numbers_0 = delete
-$add_two_numbers_1 = delete
+delete$add_two_numbers_0
+delete$add_two_numbers_1
 # best practice to delete arguments.
 @
 
