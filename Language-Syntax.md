@@ -1,5 +1,5 @@
 # Expressions
-Expressions are evaluated without order of operation (no PEMDAS). Therefor, you will need to encapsulate your expressions with parentheses
+~~Expressions are evaluated without order of operation (no PEMDAS). Therefor, you will need to encapsulate your expressions with parentheses~~
 ### Supported operators for numbers
 ```
 Addition:
@@ -34,7 +34,7 @@ eg.
 $var1 / $var2
 ```
 ```
-Flooring:
+Flooring: (unary operator)
 _(<expr>)
 
 eg.
@@ -46,7 +46,7 @@ Logical AND:
 <expr1> & <expr2>
 Logical OR:
 <expr1> | <expr2>
-Logical NOT:
+Logical NOT: (unary operator)
 !(<expr>)
 ```
 ### Supported comporators for numbers
@@ -80,14 +80,14 @@ eg.
 $str1 ~ $str2
 ```
 ```
-Int to string:
+Int to string: (unary operator)
 s(<int>)
 
 eg.
 s(5 + 2) (this returns "7")
 ```
 ```
-Lowercase all:
+Lowercase all: (unary operator)
 l(<string>)
 
 eg.
@@ -107,8 +107,36 @@ Case indifferent different:
 !(l(<string1>) ' l(<string2>))
 ```
 
-### Order of processing (old)
-All expressions are parsed right to left, disregarding and operation order (aka PEMDAS). In order to have predictable outcomes, please use parenthesis all around your expressions, especially when comparing.
+### Note for unary operators
+You don't necessarily need to use parenthesis with your unary operators (`!`, `_`, `s`, `l`), but keep in mind they are the first to get evaluated. If you have another expression which needs to be operated upon, you need to use parenthesis.
+
+eg:
+```
+You can use
+! $a
+instead of
+!($a)
+
+But you can't do
+! $a | $b
+instead of
+!($a | $b)
+because
+! $a | $b is the same as !($a) | $b
+and
+!($a | $b) is the same as !($a) & !($b)  (OR becomes AND because of boolean logic negation)
+``` 
+
+### Order of processing
+Operators are evaluated in the following order:
+|Order|Operators|Notes|
+|-----|---------|-----|
+|1|`!()`, `_()`, `s()`, `l()`|Unary operators|
+|2|`*`, `/`|Multiplication and division|
+|3|`+`, `-`, `~`|Addition, subtraction and string concatenation|
+|4|`?`, `'`, `<`, `>`|Comparations|
+|5|`&`|Logical AND|
+|6|`\|`|Logical OR|
 
 # Logical Flow
 ### If
